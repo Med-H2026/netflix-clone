@@ -1,8 +1,24 @@
 import '../css/login.css'
 import logo from '../assets/logo.png'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { signup, login} from '../firebase'
+import netflix_spinner from '../assets/netflix_spinner.gif'
 
 const Login = () => {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading,setLoading] = useState(false);
+  const user_auth = async(e)=>{
+    e.preventDefault();
+    setLoading(true);
+    if(signInState ==="Sign In"){
+        await login(email, password);
+    }else{
+        await signup(name,email,password);
+    }
+    setLoading(false);
+  }
 
   const [signInState,setSignInState] = useState('Sign In');
   const handleLogin = ()=>{
@@ -11,15 +27,18 @@ const Login = () => {
   }
 
   return (
+    loading ? <div className="login-spinner">
+        <img src={netflix_spinner} alt="" />
+    </div> : 
     <div className='login'>
       <img src={logo} alt="netflix logo" className="logo" />
       <div className='login-form'>
         <h1>{signInState}</h1>
         <form className="form-inputs">
-            {signInState ==="Sign In" ? <></> : <input type="text" placeholder='Your Name' /> }            
-            <input type="email" placeholder='Email' />
-            <input type="password" placeholder='Password' />
-            <button>{signInState}</button>
+            {signInState ==="Sign In" ? <></> : <input value={name} onChange={(e)=>{setName(e.target.value)}} type="text" placeholder='Your Name' /> }            
+            <input value={email} onChange={(e)=>{setEmail(e.target.value)}} type="email" placeholder='Email' />
+            <input value={password} onChange={(e)=>{setPassword(e.target.value)}} type="password" placeholder='Password' />
+            <button onClick={user_auth} type='submit'>{signInState}</button>
             <div className="form-help">
                 <div className="remember">
                     <input type='checkbox'/>
