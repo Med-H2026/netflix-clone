@@ -21,11 +21,14 @@ nav{
 }
 .navbar-left ul{
     display: flex;
-    gap: 20px;
+    flex-wrap: nowrap;
+    gap: 15px;
     list-style: none;
     cursor: pointer;
 }
 .navbar-left ul li{
+    white-space: nowrap;
+    flex-shrink: 0;
     font-size: 14px;
 }
 .navbar-right{
@@ -73,4 +76,23 @@ nav{
 }
 .nav-dark{
     background-color: #141414;
+}
+@media (max-width: 1020px){
+    .nav{
+        padding: 20px 4%;
+    }
+    .navbar-left ul{
+        display: none;
+    }
+    .nav .logo-brand{
+        height: 25px;
+    }
+}
+@media (max-width:500px){
+    .nav .logo-brand{
+        height: 20px;
+    }
+    .navbar-right{
+        gap: 10px;
+    }
 }
