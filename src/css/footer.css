@@ -30,3 +30,13 @@
     display: flex;
     justify-content: center;
 }
+@media (max-width:800px){
+    .social-links img{
+        width: 25px;
+    }
+    .footer ul{
+        grid-template-columns: auto auto;
+        gap: 8px;
+        font-size: 14px;
+    }
+}
